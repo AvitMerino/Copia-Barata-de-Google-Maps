@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copia Barata De Google Maps</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="brand">
+                <h1><i class="fas fa-map-marked-alt"></i> Copia Barata De Google Maps</h1>
+                <p>Rutas De Sonora</p>
+            </div>
+            <div class="header-actions">
+                <button id="btnDarkMode" class="btn-icon" title="Cambiar Tema"><i class="fas fa-moon"></i></button>
+                <button id="btnReset" class="btn btn-danger-outline"><i class="fas fa-rotate-right"></i> Reiniciar</button>
+            </div>
+        </header>
+
+        <div class="workspace">
+            <section class="map-view">
+                <div class="canvas-holder">
+                    <canvas id="mapCanvas" width="800" height="600"></canvas>
+                    <canvas id="animCanvas" width="800" height="600" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; z-index: 5;"></canvas>
+                    <div class="overlay-info"></div>
+                </div>
+            </section>
+
+            <aside class="panel">
+                <div class="card highlight">
+                    <h3>1. Consultar Rutas Optimas</h3>
+                    <div class="input-row">
+                        <select id="calcDe"></select>
+                        <select id="calcA"></select>
+                    </div>
+                    <div class="btn-group">
+                        <button id="btnDijkstra" class="btn btn-action"><i class="fas fa-route"></i> Ruta Corta</button>
+                        <button id="btnBellman" class="btn btn-action"><i class="fas fa-coins"></i> Ruta Barata</button>
+                    </div>
+
+                    <div id="resBox" class="result hidden">
+                        <h4 id="resTitulo"></h4>
+                        <p id="resPath"></p>
+                        <p id="resVal"></p>
+                        <button id="btnLimpiarRuta" class="btn btn-danger-outline" style="margin-top: 10px; width: 100%; padding: 6px;"><i class="fas fa-eraser"></i> Limpiar Mapa</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>2. Gestion de Ciudades</h3>
+                    <div class="input-row">
+                        <input type="text" id="inNombre" placeholder="Nombre de ciudad">
+                        <input type="number" id="inX" placeholder="X" readonly>
+                        <input type="number" id="inY" placeholder="Y" readonly>
+                    </div>
+                    <button id="btnNuevaCiudad" class="btn btn-primary"><i class="fas fa-plus"></i> Registrar Ciudad</button>
+                    <div class="scroll-list">
+                        <ul id="listaCiudadesUI"></ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>3. Gestion de Colindancias</h3>
+                    <div class="input-row">
+                        <select id="selDe" title="Origen"></select>
+                        <select id="selA" title="Destino"></select>
+                    </div>
+                    <div class="input-row">
+                        <input type="number" id="inDist" placeholder="Distancia (KM)">
+                        <input type="number" id="inCost" placeholder="Peaje ($)">
+                    </div>
+                    <div class="btn-group">
+                        <button id="btnVincular" class="btn btn-success"><i class="fas fa-link"></i> Vincular / Modificar</button>
+                    </div>
+                    <div class="scroll-list">
+                        <ul id="listaAristasUI"></ul>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+    <script src="LogicaRutas.js"></script>
+</body>
+</html>
